@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <title>Product list with cart</title>
+<body>
+  <div class="main-container">
+    <div class="main-main">
+      <!-- Product list -->
+      <div class="product">
+        <h1 class="heading">Desserts</h1>
+        <section class="Product-list">
+          <div class="one">
+            <img class="image" src="assets/images/image-waffle-desktop.jpg" alt="">
+          </div>
+        </section>
+      </div>
+
+      <!-- Cart sidebar -->
+      <aside class="side-bar">
+        <div class="quantity">
+          <h4 class="cart">Your Cart(0)</h4>
+          <img src="assets/images/illustration-empty-cart.svg" alt="">
+          <p>Your added items will appear here</p>
+        </div>
+
+        <div class="active">
+          <h4 class="seven">Your Cart (0)</h4>
+
+          <div class="quantity">
+            <!-- Item 1 -->
+            <p>Classic Tiramisu</p>
+            <div class="item">
+              <span class="quan">1x</span>
+              <span class="price">@$5.50 $5.50</span>
+              <button type="button" class="delete"><img src="assets/images/icon-remove-item.svg" alt=""></button>
+            </div>
+
+            <!-- Item 2 -->
+            <p>Vanilla Bean Creme Brulee</p>
+            <div class="item">
+              <span class="quan">4x</span>
+              <span class="price">@$7.00 $28.00</span>
+              <button type="button" class="delete"><img src="assets/images/icon-remove-item.svg" alt=""></button>
+            </div>
+            <!-- Item 3 -->
+            <p>Vanilla Panna Cotta</p>
+            <div class="item">
+              <span class="quan">2x</span>
+              <span class="price">@$6.50 $13.00</span>
+              <button type="button" class="delete"><img src="assets/images/icon-remove-item.svg" alt=""></button>
+            </div>
+          </div>
+          <!-- Total -->
+          <div class="total">
+            <h7 class="order">Order Total</h7>
+            <h4 class="totalNo">$46.50</h4>
+          </div>
+
+          <!-- Carbon notice -->
+          <div class="border">
+            <img class="carbon" src="assets/images/icon-carbon-neutral.svg" alt="">
+            <div class="carbon2">
+              This is a carbon-neutral delivery
+            </div>
+          </div>
+          <!-- Confirm -->
+          <div class="submitactive">
+            <button type="submit" class="butT">Confirm Order</button>
+          </div>
+        </div>  
+      </aside>
+    </div>
+  </div>
+
+  <div class="popup-overlay">
+    <div class="popup">
+      <img src="assets/images/icon-order-confirmed.svg" alt="">
+      <h2>Order Confirmed</h2>
+      <p>We hope you enjoy your food!</p>
+      <div class="popup-box">
+       <div class="popup-items"></div>
+        <div class="total-container">
+          <span class="total-label">Order Total</span>
+          <span class="popup-total">$0.00</span>
+        </div>
+      </div>
+      <button class="new-order">Start New Order</button>
+    </div>
+  </div>
+
+  
+
+  <script src="cart.js"></script>
+  <script>
+    fetch('./data.json')
+  .then(res => res.json())
+  .then(data => {
+    const container = document.querySelector('.Product-list');
+
+    container.innerHTML = data.map(product => `
+      <div class="one"
+           data-name="${product.name}"
+           data-category="${product.category}"
+           data-price="${product.price}">
+
+        <img 
+          class="image" 
+          src="${product.image.desktop}" 
+          alt="${product.name}"
+        >
+
+        <div class="btn-item">
+          <div class="buttonN">
+            <img src="assets/images/icon-add-to-cart.svg" alt="">
+            <button class="submit">Add to Cart</button>
+          </div>
+        </div>  
+        <div class="switch-button">
+          <div class="buttonM">
+            <button type="button" class="decrement">
+              <img src="assets/images/icon-decrement-quantity.svg" alt="">
+            </button>
+            <span class= "span-button" >1</span>
+            <button type="button" class="increment">
+              <img src="assets/images/icon-increment-quantity.svg" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="group">
+          <p class="small">${product.name}</p>
+          <h2 class="big">${product.category}</h2>
+          <h3 class="medium">$${product.price.toFixed(2)}</h3>
+        </div>
+      </div>
+    `).join('');
+  })
+  .catch(err => console.error('Error loading products:', err));
+
+  </script>
+
+</body>
+</html>
